@@ -1,12 +1,122 @@
- <!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="css/style.css">
     <script src="https://use.fontawesome.com/09dd1d730f.js"></script>
     <title>LaCon's Pharmacy</title>
      <link rel="shortcut icon" href="images/favicon.ico" />
+    <style>
+      html { scroll-padding-top: 5rem; }
+      body { overflow-wrap: break-word; }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid #006475;
+        outline-offset: 4px;
+      }
+      header { overflow-y: auto; max-height: 100vh; }
+      header .container { margin: auto; padding: 0 1.25rem; }
+      header .logo { width: auto; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+      header .navitem { padding: 0 0.75rem; }
+      header a:focus-visible, header button:focus-visible,
+      .patient-actions a:focus-visible { outline-color: #00e8ff; }
+      .menu-toggle {
+        background: transparent;
+        border: 1px solid #fff;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        display: none;
+        float: right;
+        min-height: 44px;
+        padding: 0 0.75rem;
+        font: 600 1rem Arial, sans-serif;
+      }
+      .background-image {
+        background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.67), rgba(0, 0, 0, 0.35)), url('images/lacons_pharmacy_storefront.png');
+      }
+      .background-image h2 {
+        max-width: 1120px;
+        margin: auto;
+        padding: clamp(6rem, 12vw, 8rem) 1.25rem 0;
+        font-size: clamp(2.65rem, 8vw, 5rem);
+        line-height: 1.02;
+      }
+      .patient-actions {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 1120px;
+        margin: auto;
+        padding: 1.5rem 1.25rem 2rem;
+      }
+      .patient-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #00e8ff;
+        border-radius: 4px;
+        background: #232323;
+        color: #fff;
+        font: 700 1rem/1.25 Arial, sans-serif;
+        text-align: center;
+        text-decoration: none;
+      }
+      .patient-button:hover { background: #434343; }
+      .patient-button.primary { background: #00e8ff; color: #161616; }
+      .patient-button.primary:hover { background: #80f4ff; }
+      .prescription-help { background: #ebebeb; padding: 1.5rem 1.25rem; }
+      .prescription-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        max-width: 1080px;
+        margin: auto;
+      }
+      .prescription-card {
+        padding: clamp(1rem, 3vw, 1.5rem);
+        border-top: 4px solid #00c7d9;
+        background: #fff;
+      }
+      .prescription-card h2 {
+        padding: 0;
+        color: #232323;
+        font-size: 1.75rem;
+        line-height: 1.15;
+      }
+      .prescription-card p { margin: 0.75rem 0; font-size: 1rem; }
+      .prescription-card .patient-button { margin-top: 0.25rem; }
+      .storeinfo {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        max-width: 1120px;
+        margin: auto;
+        padding: 2rem 1.25rem;
+      }
+      .storeinfo::after { display: none; }
+      .storeinfo > div { width: auto; padding: 0; }
+      .storeinfo > div > img { max-width: 100%; }
+      @media (min-width: 988px) {
+        header nav { display: flex; justify-content: flex-end; width: auto; }
+      }
+      @media (max-width: 987px) {
+        .menu-toggle { display: inline-block; }
+        header nav.is-open { display: block; }
+        header .navitem { padding: 0.25rem; }
+        .storeinfo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 700px) {
+        .patient-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .prescription-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 450px) {
+        .storeinfo { grid-template-columns: 1fr; }
+      }
+    </style>
 </head>
 
 <body>
@@ -14,30 +124,43 @@
 <header>
     <div class="container">
         <h1 class="logo"><a href="#home" style="text-decoration : none; color : #00E8FF;">LaCon's Pharmacy</a></h1>
-        <div class="burger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <nav id="site-navigation" aria-label="Main navigation">
             <a href="#left" class="navitem">Business Hours</a>
             <a href="#right" class="navitem">Contact Us</a>
             <a href="#googlemap" class="navitem">Location</a>
             <a href="#aboutus" class="navitem">About Us</a>
         </nav>
     </div>
-    <div class="alert-banner">
-      <p class="alert-banner-text"><a href="https://www.refillrx.com/">SIGN UP HERE TO REFILL YOUR PRESCRIPTIONS ONLINE</a></p>
-    </div>
 </header>
 
 
     <h2>Proudly serving<br><span style='color: #EEFF00;'>Norristown</span><br>for over 30 years.</h2>
-    <div class="subheader">
-        <h3>See what we have to offer</h3>
-        <a href="#store_info"><img src="images/triangle.svg" alt="triangle"></a>
+    <div class="patient-actions" role="group" aria-label="Pharmacy quick links">
+        <a class="patient-button primary" href="#refills">Refill a Prescription</a>
+        <a class="patient-button" href="#transfers">Transfer to LaCon's</a>
+        <a class="patient-button" href="tel:+16102790140">Call the Pharmacy</a>
+        <a class="patient-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=1336+Powell+St%2C+Norristown%2C+PA+19401">Get Directions</a>
     </div>
 </div>
+
+<section class="prescription-help" aria-label="Prescription refills and transfers">
+    <div class="prescription-grid">
+        <section class="prescription-card" id="refills">
+            <h2>Refill a Prescription</h2>
+            <p>Use RefillRx to request a refill for a prescription you already fill at LaCon's. Sign in if you have an account, or select <strong>Register</strong> to get started.</p>
+            <p>When RefillRx asks you to find our pharmacy, use ZIP code <strong>19401</strong> and the last four digits of our phone number, <strong>0140</strong>.</p>
+            <a class="patient-button primary" href="https://www.refillrx.com/">Open RefillRx</a>
+        </section>
+        <section class="prescription-card" id="transfers">
+            <h2>Transfer to LaCon's</h2>
+            <p>Email us to request a callback, or call <a href="tel:+16102790140">(610) 279-0140</a> to start a transfer.</p>
+            <p>When we speak, have the patient's name and date of birth, the current pharmacy's name and phone number, the prescriptions to transfer, and any special instructions ready.</p>
+            <p>Please include only a callback number and a good time to reach you in your email. Share prescription details by phone.</p>
+            <a class="patient-button" href="mailto:laconspharmacy@gmail.com?subject=Prescription%20transfer%20callback&amp;body=Please%20call%20me%20about%20transferring%20a%20prescription.%0D%0A%0D%0ACallback%20number%3A%20%0D%0AGood%20time%20to%20call%3A%20">Email for a Transfer Callback</a>
+        </section>
+    </div>
+</section>
 
 <div class="storeinfo" id="store_info">
     <div class="products">
@@ -48,7 +171,7 @@
     <div class="payment">
         <img src="images/prescription.svg" alt="prescription">
         <p><span class="iconheaders">Payment</span></p>
-        <p><span class="icondetails">We accept all insurance plans.</span></p>
+        <p><span class="icondetails">We accept most prescription insurance plans. We can confirm your coverage and cost when we process your prescription.</span></p>
     </div>
     <div class="service">
         <img src="images/smiley.svg" alt="smiley face">
@@ -58,14 +181,14 @@
     <div class="vaccines">
         <img src="images/vaccine.svg" alt="vaccine">
         <p><span class="iconheaders">Vaccines</span></p>
-        <p><span class="icondetails">Get your flu and shingles vaccine from one of our friendly pharmacists.</span></p>
+        <p><span class="icondetails">We usually offer seasonal flu and Moderna COVID-19 vaccines, plus Shingrix and pneumococcal (pneumonia) vaccines. Most insurance plans cover vaccines here, including many Medicare plans that may use a different network for prescriptions. Please <a href="tel:+16102790140">call to confirm availability</a> before coming in.</span></p>
     </div>
 
 </div>
 
 <section id="two_column" class="clearfix">
  <aside id="left">
-        <p><span class="business">Business Hours</span><p>
+        <p><span class="business">Business Hours</span></p>
         <p><span class="info">Monday - Thursday:</span> <span class="hours">9 am - 6 pm</span></p>
         <p><span class="info">Friday:</span> <span class="hours">9 am - 5:30 pm</span></p>
         <p><span class="info">Saturday:</span> <span class="hours">10 am - 2 pm</span></p>
@@ -74,7 +197,7 @@
     <article id="right">
         <p><span class="contact">Contact Us</span></p>
         <p><i class="fa fa-map-marker" aria-hidden="true"></i><span class="contactinfo"><a href="https://goo.gl/maps/SeDoNvwRM7K2" target="_blank">1336 Powell St, Norristown, PA, 19401</a></span></p>
-        <p><i class="fa fa-phone" aria-hidden="true"></i><span class="contactinfo">(610) 279-0140</span></p>
+        <p><i class="fa fa-phone" aria-hidden="true"></i><span class="contactinfo"><a href="tel:+16102790140">(610) 279-0140</a></span></p>
         <p><i class="fa fa-fax" aria-hidden="true"></i><span class="contactinfo">Fax: (610) 279-5767</span></p>
         <p><i class="fa fa-envelope" aria-hidden="true"></i><span class="contactinfo"><a href="mailto:laconspharmacy@gmail.com">laconspharmacy@gmail.com</a></span></p>
     </article>
@@ -82,7 +205,7 @@
 
 <p><span class="location" id="googlemap">Location</span></p>
     <div class="maps">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m19!1m8!1m3!1d12203.251042780947!2d-75.33581!3d40.124176!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x89c6bd8b7b1aa739%3A0x252c73196b57664c!2sLaCon&#39;s+Pharmacy%2C+1336+Powell+St%2C+Norristown%2C+PA+19401!3m2!1d40.124176!2d-75.33581!5e0!3m2!1sen!2sus!4v1502733129000" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+    <iframe title="Map showing LaCon’s Pharmacy" src="https://www.google.com/maps/embed?pb=!1m19!1m8!1m3!1d12203.251042780947!2d-75.33581!3d40.124176!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x89c6bd8b7b1aa739%3A0x252c73196b57664c!2sLaCon&#39;s+Pharmacy%2C+1336+Powell+St%2C+Norristown%2C+PA+19401!3m2!1d40.124176!2d-75.33581!5e0!3m2!1sen!2sus!4v1502733129000" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
     </div>
 
 <div id="aboutus">
@@ -91,52 +214,29 @@
     <small class="history">LaCon's Pharmacy is a family owned, independent pharmacy in beautiful Norristown, Pennsylvania. We will fill your prescriptions promptly and bill your health insurance company.<br><br>Our other services include copying/faxing, money orders, the Pennsylvania Lottery, and pre-paid phone cards. We sell a full line of Wind Mill vitamins as well as medical supplies, blood pressure monitors and diabetic needs. You will also find cosmetics, cards, gifts, snacks, ethnic hair, and health & beauty needs.<br><br>We can give you the information you need, and we will do the best we can.</small>
 </div>
 
-<script
-  src="http://code.jquery.com/jquery-3.2.1.min.js"
-  integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4="
-  crossorigin="anonymous"></script>
 <script>
-    $(".burger").on("click",function(){
-        $("nav").slideToggle();
-    });
-</script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNavigation = document.querySelector('#site-navigation');
 
-<script>
-$('a[href*="#"]')
-  // Remove links that don't actually link to anything
-  .not('[href="#"]')
-  .not('[href="#0"]')
-  .click(function(event) {
-    // On-page links
-    if (
-      location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') 
-      && 
-      location.hostname == this.hostname
-    ) {
-      // Figure out element to scroll to
-      var target = $(this.hash);
-      target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
-      // Does a scroll target exist?
-      if (target.length) {
-        // Only prevent default if animation is actually gonna happen
-        event.preventDefault();
-        $('html, body').animate({
-          scrollTop: target.offset().top - (60)
-        }, 1000, function() {
-          // Callback after animation
-          // Must change focus!
-          var $target = $(target);
-          $target.focus();
-          if ($target.is(":focus")) { // Checking if the target was focused
-            return false;
-          } else {
-            $target.attr('tabindex','-1'); // Adding tabindex for elements not focusable
-            $target.focus(); // Set focus again
-          };
-        });
-      }
+    function setMenuOpen(open) {
+        siteNavigation.classList.toggle('is-open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
     }
-  });
+
+    menuButton.addEventListener('click', () => {
+        setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    siteNavigation.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            menuButton.focus();
+        }
+    });
 </script>
 
 </body>
